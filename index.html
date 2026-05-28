@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>マイリンク集</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>マイリンク集</h1>
+        <p>よく使うサイトをまとめて、追加・削除できるリンク集</p>
+      </header>
+
+      <section class="card">
+        <h2>サイトを追加</h2>
+        <form id="site-form" class="site-form">
+          <label>
+            サイト名
+            <input id="site-name" type="text" placeholder="例: Google" required />
+          </label>
+          <label>
+            URL
+            <input id="site-url" type="url" placeholder="https://example.com" required />
+          </label>
+          <button type="submit">追加する</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>登録サイト</h2>
+        <ul id="site-list" class="site-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="site-item-template">
+      <li class="site-item">
+        <a class="site-link" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" class="delete-btn" aria-label="削除">削除</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

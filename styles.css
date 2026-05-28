@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f7f7ff, #e9ecff);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background: #ffffffd5;
+  border: 1px solid #d6dcff;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px #5263b31a;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.site-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+}
+
+input,
+button {
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #a5afda;
+  padding: 0.65rem;
+}
+
+button {
+  cursor: pointer;
+  background: #4f67ff;
+  color: white;
+  border: none;
+}
+
+.site-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.site-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f4f6ff;
+  padding: 0.7rem;
+  border-radius: 10px;
+}
+
+.site-link {
+  color: #1f2ca7;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-link:hover {
+  text-decoration: underline;
+}
+
+.delete-btn {
+  background: #e63946;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .site-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .delete-btn {
+    width: 100%;
+  }
+}
