@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メルカリ文面分割ツール</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Clipboard Utility</p>
+      <h1>メルカリ用タイトル・本文分割ツール</h1>
+      <p class="lead">AIの回答を丸ごとコピーして、◯タイトルと＠説明文を自動で分けます。選んだテンプレートは本文末尾に追記され、編集してから再コピーできます。</p>
+    </section>
+
+    <section class="card prompt-card" aria-labelledby="prompt-title">
+      <div class="section-heading">
+        <h2 id="prompt-title">AIへ貼り付ける指示文</h2>
+        <button id="copyPromptButton" type="button" class="secondary-button">指示文をコピー</button>
+      </div>
+      <textarea id="promptText" rows="5" readonly>あなたはメルカリで売れやすい商品タイトルと説明文を生成してください
+タイトルの前には◯を
+説明文の前には＠をつけてください
+タイトルは40文字
+本文は1000文字程度を目安にしてください</textarea>
+    </section>
+
+    <section class="card" aria-labelledby="template-title">
+      <div class="section-heading">
+        <h2 id="template-title">本文末尾に追加するテンプレート</h2>
+        <p class="hint">指定したテンプレートだけが本文の最後に追加されます。</p>
+      </div>
+      <div class="template-grid" role="radiogroup" aria-label="追加テンプレート">
+        <label class="template-option">
+          <input type="radio" name="template" value="templateA" checked>
+          <span>
+            <strong>テンプレート1：即購入歓迎</strong>
+            <textarea id="templateA" rows="5">即購入歓迎です。
+丁寧に梱包し、できるだけ早めに発送いたします。
+ご不明点がありましたら、お気軽にコメントください。</textarea>
+          </span>
+        </label>
+        <label class="template-option">
+          <input type="radio" name="template" value="templateB">
+          <span>
+            <strong>テンプレート2：中古品注意</strong>
+            <textarea id="templateB" rows="5">中古品・自宅保管品にご理解いただける方のみご購入ください。
+状態は写真と説明文をご確認のうえ、気になる点は購入前にご質問ください。</textarea>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="action-panel">
+      <button id="pasteButton" type="button" class="primary-button">クリップボードから取得して分割</button>
+      <button id="copyResultButton" type="button" class="primary-button">編集後の内容をコピー</button>
+      <p id="statusMessage" class="status" role="status" aria-live="polite">AIの回答をコピーしたあと、取得ボタンを押してください。</p>
+    </section>
+
+    <section class="result-grid" aria-label="分割結果">
+      <label class="field-card">
+        <span>タイトル（◯の後ろ）</span>
+        <input id="titleField" type="text" maxlength="40" placeholder="ここにタイトルが入ります">
+        <small><span id="titleCount">0</span>/40文字</small>
+      </label>
+      <label class="field-card body-field">
+        <span>本文（＠の後ろ＋選択テンプレート）</span>
+        <textarea id="bodyField" rows="18" placeholder="ここに本文と追加テンプレートが入ります"></textarea>
+        <small><span id="bodyCount">0</span>文字</small>
+      </label>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
