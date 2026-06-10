@@ -1,0 +1,39 @@
+{
+  "name": "mercari-research-tool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI API契約なしで動くローカル版メルカリ市場調査ツール",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3000",
+    "lint": "next lint",
+    "collect": "tsx scripts/collect.ts",
+    "seed": "tsx scripts/seed.ts",
+    "setup": "npm install && npx playwright install chromium && npm run seed",
+    "windows:start": "start-windows.bat"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.2.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "^14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.12.7",
+    "tsx": "^4.16.2",
+    "playwright": "^1.46.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.5",
+    "postcss": "^8.4.39",
+    "tailwindcss": "^3.4.4",
+    "typescript": "^5.5.3",
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0"
+  }
+}

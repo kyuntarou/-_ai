@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { background: #eef2f7; color: #0f172a; }
+* { box-sizing: border-box; }
+.card { @apply rounded-2xl border border-slate-200 bg-white shadow-card; }
+.input { @apply rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-blue-100; }
+.btn-primary { @apply rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700; }
+.btn-soft { @apply rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50; }
+.badge { @apply rounded-full px-2.5 py-1 text-xs font-semibold; }
